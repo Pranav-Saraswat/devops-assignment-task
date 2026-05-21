@@ -1,0 +1,17 @@
+[Unit]
+Description=iii Caller Worker (TypeScript)
+After=network.target
+
+[Service]
+Type=simple
+User=azureuser
+WorkingDirectory=/opt/iii/workers/caller-worker
+EnvironmentFile=/etc/iii-worker.env
+ExecStart=/usr/bin/npm run dev
+Restart=always
+RestartSec=5
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target
